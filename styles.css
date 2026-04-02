@@ -1,0 +1,721 @@
+/* 1. VARIABLES & RESET */
+:root {
+    --bg-color: #030a13;
+    /* Fondo más oscuro y elegante */
+    --bg-card: rgba(17, 34, 64, 0.6);
+    /* Transparencia para glassmorphism */
+    --text-primary: #e6f1ff;
+    /* Un blanco un poco más brillante */
+    --text-secondary: #8892b0;
+    --accent-color: #64ffda;
+    --accent-glow: rgba(100, 255, 218, 0.3);
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --transition: all 0.4s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* Desplazamiento suave al dar clic en el menú */
+}
+
+#particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    /* Para que se quede DETRÁS de todo */
+    background-color: var(--bg-color);
+    /* Mantiene el color base */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+.logo {
+    font-family: var(--font-heading);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+/* 2. BARRA DE NAVEGACIÓN */
+header {
+    background-color: rgba(10, 25, 47, 0.85);
+    /* Más transparente */
+    backdrop-filter: blur(10px);
+    /* El truco mágico: desenfoca lo de atrás */
+    -webkit-backdrop-filter: blur(10px);
+    /* Para Safari */
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 1rem 5%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    /* Línea sutil */
+}
+
+/* --- MEJORA 2: BARRA DE DESPLAZAMIENTO (SCROLLBAR) --- */
+/* Esto va al final de tu CSS */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--text-secondary);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-color);
+    /* Se ilumina al tocarla */
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.nav-links a:hover {
+    color: var(--accent-color);
+}
+
+/* Accesibilidad: focus visible para teclado */
+a:focus-visible,
+button:focus-visible,
+.menu-icon:focus-visible,
+.form-group input:focus-visible,
+.form-group textarea:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* 3. SECCIONES GENERALES */
+.section-container {
+    padding: 100px 10%;
+    /* Espacio interno generoso */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    color: var(--text-primary);
+}
+
+/* Línea decorativa después del título */
+.section-title::after {
+    content: "";
+    display: block;
+    width: 200px;
+    height: 1px;
+    background: var(--text-secondary);
+    margin-left: 20px;
+    opacity: 0.5;
+}
+
+/* 4. HERO (PORTADA) */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10%;
+    text-align: left;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.highlight {
+    color: var(--accent-color);
+    background: linear-gradient(90deg, var(--accent-color), #4cd6b3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+}
+
+.hero-content h2 {
+    font-size: 2rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.hero-buttons {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1rem;
+}
+
+/* Botones */
+.btn {
+    padding: 0.8rem 1.5rem;
+    border-radius: 4px;
+    font-weight: bold;
+    border: 1px solid var(--accent-color);
+    cursor: pointer;
+}
+
+.btn.primary {
+    background-color: transparent;
+    color: var(--accent-color);
+}
+
+.btn.primary:hover {
+    background-color: rgba(100, 255, 218, 0.1);
+}
+
+.btn.secondary {
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+    box-shadow: 0 4px 14px 0 rgba(100, 255, 218, 0.39);
+}
+
+.btn.secondary:hover {
+    background-color: #4cd6b3;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(100, 255, 218, 0.23);
+}
+
+/* 5. HABILIDADES (GRID) */
+.skill-category {
+    font-size: 1.1rem;
+    color: var(--accent-color);
+    margin: 2rem 0 1rem 0;
+    font-weight: 600;
+}
+
+.skill-category:first-of-type {
+    margin-top: 0;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 2rem;
+    text-align: center;
+}
+
+.skill-card {
+    background-color: var(--bg-card);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 2.5rem 1.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: var(--transition);
+}
+
+.skill-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent-color);
+    box-shadow: 0 20px 30px -15px rgba(2, 12, 27, 0.7), 0 0 15px var(--accent-glow);
+}
+
+.skill-card i {
+    font-size: 3rem;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+}
+
+/* 6. PROYECTOS */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.project-card {
+    background-color: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 2.5rem;
+    border-radius: 12px;
+    transition: var(--transition);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.project-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top right, var(--accent-glow), transparent 70%);
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.project-card:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.5);
+}
+
+.project-card:hover::before {
+    opacity: 1;
+}
+
+.project-info h3 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.project-desc {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.tech-tags span {
+    font-size: 0.8rem;
+    color: var(--accent-color);
+    background-color: rgba(100, 255, 218, 0.05);
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+}
+
+.project-links a {
+    margin-right: 1rem;
+    font-size: 1.2rem;
+}
+
+.project-links a:hover {
+    color: var(--accent-color);
+}
+
+/* 7. CONTACTO & FOOTER */
+#contacto {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+#contacto .contact-container {
+    text-align: left;
+}
+
+.contact-intro {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.contact-link:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.contact-link i {
+    font-size: 1.25rem;
+}
+
+.contact-link span {
+    font-weight: 500;
+}
+
+.social-links {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.social-btn {
+    font-size: 1.5rem;
+    padding: 10px;
+    border: 1px solid var(--text-secondary);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.social-btn:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+.footer {
+    text-align: center;
+    padding: 2rem 5%;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer i.fa-heart {
+    color: #e74c3c;
+    margin: 0 0.2rem;
+}
+
+/* 8. RESPONSIVE (CELULARES) */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    .nav-links {
+        margin-top: 1rem;
+        gap: 1rem;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .section-container {
+        padding: 60px 5%;
+    }
+}
+
+/* Agrega esto al final de styles.css */
+.cursor {
+    display: inline-block;
+    width: 3px;
+    background-color: var(--accent-color);
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    /* Empujado 50px hacia abajo */
+    transition: all 1s ease;
+    /* Tarda 1 segundo en aparecer */
+}
+
+/* Estado final: Visible y en su sitio */
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Clase para resaltar el link activo en el menú */
+.nav-links a.active {
+    color: var(--accent-color);
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 5px;
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    /* Centrado vertical */
+    gap: 4rem;
+    /* Espacio entre terminal y texto */
+    flex-wrap: wrap;
+    /* Para que baje en celular */
+}
+
+.terminal-window {
+    background-color: #011627;
+    /* Color fondo VS Code */
+    border-radius: 8px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 500px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: 'Courier New', Courier, monospace;
+    overflow: hidden;
+}
+
+.terminal-header {
+    background-color: #01101d;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.terminal-btn {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.red {
+    background-color: #ff5f56;
+}
+
+.yellow {
+    background-color: #ffbd2e;
+}
+
+.green {
+    background-color: #27c93f;
+}
+
+.terminal-title {
+    margin-left: 10px;
+    color: #8da1b9;
+    font-size: 0.8rem;
+}
+
+.terminal-body {
+    padding: 20px;
+    color: #d6deeb;
+    font-size: 0.9rem;
+}
+
+.cmd {
+    color: var(--accent-color);
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.code-comment {
+    color: #637777;
+    font-style: italic;
+}
+
+.string {
+    color: #addb67;
+}
+
+/* Color verde string */
+.code-output {
+    line-height: 1.5;
+    color: #d6deeb;
+}
+
+/* Texto al lado de la terminal */
+.about-text-pro {
+    flex: 1;
+    min-width: 300px;
+}
+
+.about-text-pro h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.menu-icon {
+    display: none;
+    /* Oculto en PC */
+    font-size: 1.8rem;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .menu-icon {
+        display: block;
+        /* Visible en Celular */
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        /* Justo debajo del header */
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-card);
+        flex-direction: column;
+        /* Lista vertical */
+        align-items: center;
+        padding: 2rem 0;
+        gap: 2rem;
+        /* Animación de despliegue */
+        height: 0;
+        overflow: hidden;
+        transition: height 0.3s ease;
+        border-bottom: 2px solid var(--accent-color);
+    }
+
+    /* Clase que activaremos con JS */
+    .nav-links.active-menu {
+        height: 350px;
+        /* Altura suficiente para los links */
+    }
+}
+
+.to-top {
+    background: var(--bg-card);
+    position: fixed;
+    bottom: 16px;
+    right: 32px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: var(--accent-color);
+    text-decoration: none;
+    opacity: 0;
+    /* Invisible al principio */
+    pointer-events: none;
+    transition: all 0.4s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    z-index: 999;
+}
+
+.to-top.active-btn {
+    bottom: 32px;
+    pointer-events: auto;
+    opacity: 1;
+}
+
+.to-top:hover {
+    background: var(--accent-color);
+    color: var(--bg-color);
+    transform: translateY(-5px);
+}
+
+.contact-container {
+    max-width: 600px;
+    margin: 0 auto 3rem auto;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    position: relative;
+}
+
+/* Inputs transparentes solo con borde inferior */
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 0;
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--text-secondary);
+    color: var(--text-primary);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+/* Efecto focus: cambia a color acento */
+.form-group input:focus,
+.form-group textarea:focus {
+    border-bottom-color: var(--accent-color);
+}
+
+/* Label flotante */
+.form-group label {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    color: var(--text-secondary);
+    pointer-events: none;
+    transition: 0.3s ease all;
+}
+
+/* Magia del label: si escribes o haces click, sube */
+.form-group input:focus~label,
+.form-group input:not(:placeholder-shown)~label,
+.form-group textarea:focus~label,
+.form-group textarea:not(:placeholder-shown)~label {
+    top: -20px;
+    font-size: 0.8rem;
+    color: var(--accent-color);
+}

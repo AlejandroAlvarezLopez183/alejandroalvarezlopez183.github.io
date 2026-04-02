@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Portafolio profesional de Alejandro Alvarez Lopez - Desarrollador Full Stack apasionado por la tecnología y la IA.">
+    <title>Alejandro Alvarez Lopez | Full Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <canvas id="particles"></canvas>
+    <header id="inicio">
+        <nav class="navbar">
+            <div class="logo">ALEJANDRO.DEV</div>
+            <div class="menu-icon" id="menu-icon" aria-label="Abrir menú" role="button" tabindex="0">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#sobre-mi">Sobre Mí</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Hola, soy <span class="highlight">Alejandro</span></h1>
+            <h2>Soy <span class="typing-text"></span><span class="cursor">|</span></h2>
+            <p>Transformo ideas en código y soluciones reales.</p>
+            <div class="hero-buttons">
+                <a href="#proyectos" class="btn primary">Ver Proyectos</a>
+                <a href="#contacto" class="btn secondary">Contáctame</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre-mi" class="section-container reveal">
+        <h2 class="section-title">Sobre Mí</h2>
+        <div class="about-content">
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <div class="terminal-btn red"></div>
+                    <div class="terminal-btn yellow"></div>
+                    <div class="terminal-btn green"></div>
+                    <span class="terminal-title">user@portfolio:~/sobre-mi</span>
+                </div>
+                <div class="terminal-body">
+                    <p><span class="cmd">➜ ~</span> <span class="code-comment"># Quién soy yo</span></p>
+                    <p><span class="cmd">➜ ~</span> cat perfil.json</p>
+                    <br>
+                    <p class="code-output">
+                        {<br>
+                        &nbsp;&nbsp;"nombre": "<span class="string">Alejandro Alvarez Lopez</span>",<br>
+                        &nbsp;&nbsp;"rol": "<span class="string">Desarrollador Full Stack</span>",<br>
+                        &nbsp;&nbsp;"ubicación": "<span class="string">México</span>",<br>
+                        &nbsp;&nbsp;"pasiones": ["<span class="string">Código</span>", "<span
+                            class="string">Robótica</span>", "<span class="string">Café</span>"]<br>
+                        }
+                    </p>
+                    <br>
+                    <p><span class="cmd">➜ ~</span> <span class="cursor">_</span></p>
+                </div>
+            </div>
+
+            <div class="about-text-pro">
+                <h3>Detrás del Código</h3>
+                <p>
+                    Más allá de las líneas de comandos, soy un creador de soluciones.
+                    Me enfoco en escribir código limpio, escalable y eficiente.
+                    Mi objetivo no es solo que funcione, sino que funcione <strong>perfecto</strong>.
+                </p>
+                <a href="#contacto" class="btn primary">Descargar CV <i class="fa-solid fa-download"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="habilidades" class="section-container reveal">
+        <h2 class="section-title">Mis Habilidades</h2>
+
+        <h3 class="skill-category">Lenguajes de programación</h3>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <i class="fa-brands fa-java"></i>
+                <h3>Java</h3>
+            </div>
+            <div class="skill-card">
+                <i class="fa-brands fa-python"></i>
+                <h3>Python</h3>
+            </div>
+            <div class="skill-card">
+                <i class="fa-solid fa-code"></i>
+                <h3>C++</h3>
+            </div>
+            <div class="skill-card">
+                <i class="fa-solid fa-database"></i>
+                <h3>SQL</h3>
+            </div>
+            <div class="skill-card">
+                <i class="fa-solid fa-terminal"></i>
+                <h3>Bash</h3>
+            </div>
+        </div>
+
+        <h3 class="skill-category">Bases de datos</h3>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <i class="fa-solid fa-database"></i>
+                <h3>MySQL</h3>
+            </div>
+            <div class="skill-card">
+                <i class="fa-solid fa-database"></i>
+                <h3>PostgreSQL</h3>
+            </div>
+        </div>
+
+        <h3 class="skill-category">Frameworks y librerías</h3>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <i class="fa-solid fa-leaf"></i>
+                <h3>Spring Boot</h3>
+            </div>
+            <div class="skill-card">
+                <i class="fa-solid fa-bolt"></i>
+                <h3>Django</h3>
+            </div>
+            <div class="skill-card">
+                <i class="fa-solid fa-window-maximize"></i>
+                <h3>JavaFX</h3>
+            </div>
+            <div class="skill-card">
+                <i class="fa-solid fa-bolt"></i>
+                <h3>FastAPI</h3>
+            </div>
+        </div>
+
+        <h3 class="skill-category">Sistemas y herramientas</h3>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <i class="fa-brands fa-linux"></i>
+                <h3>Linux</h3>
+            </div>
+            <div class="skill-card">
+                <i class="fa-brands fa-docker"></i>
+                <h3>Docker</h3>
+            </div>
+            <div class="skill-card">
+                <i class="fa-brands fa-git-alt"></i>
+                <h3>Git</h3>
+            </div>
+            <div class="skill-card">
+                <i class="fa-solid fa-network-wired"></i>
+                <h3>Redes Cisco</h3>
+            </div>
+        </div>
+
+        <h3 class="skill-category">Desarrollo móvil</h3>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <i class="fa-brands fa-android"></i>
+                <h3>Android (Java)</h3>
+            </div>
+            <div class="skill-card">
+                <i class="fa-solid fa-mobile"></i>
+                <h3>Flutter</h3>
+            </div>
+        </div>
+
+        <h3 class="skill-category">Metodologías ágiles</h3>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <i class="fa-solid fa-list-check"></i>
+                <h3>Scrum</h3>
+            </div>
+            <div class="skill-card">
+                <i class="fa-solid fa-table-columns"></i>
+                <h3>Kanban</h3>
+            </div>
+        </div>
+
+        <h3 class="skill-category">Extras</h3>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <i class="fa-brands fa-microsoft"></i>
+                <h3>Microsoft 365</h3>
+            </div>
+            <div class="skill-card">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <h3>Power Automate</h3>
+            </div>
+            <div class="skill-card">
+                <i class="fa-solid fa-eye"></i>
+                <h3>OpenCV</h3>
+            </div>
+            <div class="skill-card">
+                <i class="fa-solid fa-chart-line"></i>
+                <h3>MATLAB</h3>
+            </div>
+            <div class="skill-card">
+                <i class="fa-solid fa-chart-pie"></i>
+                <h3>Análisis de datos</h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="proyectos" class="section-container">
+        <h2 class="section-title">Proyectos Destacados</h2>
+        <div class="projects-grid">
+
+            <article class="project-card reveal">
+                <div class="project-info">
+                    <h3>Computer Vision-Based Color Detection and Distance Estimation</h3>
+                    <p class="project-desc">Co-autor e investigador técnico en proyecto de la Universidad
+                        Veracruzana/IEEE. Diseñé e implementé algoritmos de visión artificial con Python y OpenCV para
+                        detección de color y cálculo de distancias, con interfaz gráfica para monitoreo en tiempo real.
+                        El artículo fue aceptado y publicado en conferencia IEEE.</p>
+                    <div class="tech-tags">
+                        <span>Python</span>
+                        <span>OpenCV</span>
+                        <span>Visión artificial</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://ieeexplore.ieee.org/document/11311931" target="_blank"
+                            rel="noopener noreferrer"><i class="fa-solid fa-external-link"></i> Ver artículo IEEE</a>
+                    </div>
+                </div>
+            </article>
+            <article class="project-card reveal">
+                <div class="project-info">
+                    <h3>Nue organization 🚀</h3>
+                    <p class="project-desc">Unificado Ecosistema de Productividad e IA. Suite multi-plataforma
+                        (Desktop/Web/Móvil) con arquitectura offline-first, sincronización punto a punto (Docker) e
+                        integración profunda de LLMs para gestión de tareas, hábitos y planificación inteligente.</p>
+                    <div class="tech-tags">
+                        <span>Python (3.10+)</span>
+                        <span>Docker</span>
+                        <span>FastAPI</span>
+                        <span>Flet</span>
+                        <span>Tkinter</span>
+                        <span>AI (OpenRouter)</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/AlejandroAlvarezLopez183" target="_blank"
+                            rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Ver Monorepo</a>
+                    </div>
+                </div>
+            </article>
+            <article class="project-card reveal">
+                <div class="project-info">
+                    <h3>Nue Study Noter AI 📚✦</h3>
+                    <p class="project-desc">Aplicación de escritorio de alto rendimiento para toma de apuntes
+                        inteligentes. Desarrollada con Rust y Tauri 2, integra análisis de IA local y en la nube
+                        (OpenRouter) con persistencia en SQLite para un flujo de estudio optimizado.</p>
+                    <div class="tech-tags">
+                        <span>Rust</span>
+                        <span>Tauri 2</span>
+                        <span>SQLite</span>
+                        <span>Node.js</span>
+                        <span>OpenRouter API</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/AlejandroAlvarezLopez183" target="_blank"
+                            rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Código</a>
+                    </div>
+                </div>
+            </article>
+            <article class="project-card reveal">
+                <div class="project-info">
+                    <h3>Master Eleven AI 🎓</h3>
+                    <p class="project-desc">Plataforma que genera rutas didácticas en 11 pasos detallados con subtareas.
+                        Desarrollada con FastAPI y OpenAI, optimiza el aprendizaje estructurado mediante IA y
+                        persistencia con SQLAlchemy.</p>
+                    <div class="tech-tags">
+                        <span>FastAPI</span>
+                        <span>Python</span>
+                        <span>OpenAI</span>
+                        <span>SQLAlchemy</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/AlejandroAlvarezLopez183" target="_blank"
+                            rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Código</a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section id="contacto" class="section-container">
+        <h2 class="section-title">Contacto</h2>
+        <p class="contact-intro">Escríbeme por el formulario o contáctame directamente:</p>
+        <div class="contact-links">
+            <a href="mailto:alejandroalvarezlopez183@gmail.com" class="contact-link" aria-label="Correo electrónico">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Correo</span>
+            </a>
+            <a href="https://github.com/AlejandroAlvarezLopez183" target="_blank" rel="noopener noreferrer"
+                class="contact-link" aria-label="GitHub">
+                <i class="fa-brands fa-github"></i>
+                <span>GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/alejandro-alvarez-lópez-4a1b18240" target="_blank"
+                rel="noopener noreferrer" class="contact-link" aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin"></i>
+                <span>LinkedIn</span>
+            </a>
+        </div>
+        <div class="contact-container">
+            <form action="https://formspree.io/f/TU_CODIGO_AQUI" method="POST" class="contact-form">
+
+                <div class="form-group">
+                    <input type="text" name="name" required placeholder=" ">
+                    <label>Nombre</label>
+                </div>
+
+                <div class="form-group">
+                    <input type="email" name="email" required placeholder=" ">
+                    <label>Correo Electrónico</label>
+                </div>
+
+                <div class="form-group">
+                    <textarea name="message" rows="5" required placeholder=" "></textarea>
+                    <label>Mensaje</label>
+                </div>
+
+                <button type="submit" class="btn secondary">Enviar Mensaje <i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>Hecho con <i class="fas fa-heart" aria-hidden="true"></i> · © <span id="year"></span> Alejandro Alvarez Lopez
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+    <a href="#inicio" class="to-top" aria-label="Volver arriba">
+        <i class="fas fa-chevron-up" aria-hidden="true"></i>
+    </a>
+</body>
+
+</html>
